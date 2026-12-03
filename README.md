@@ -1,4 +1,3 @@
-
 # Personal Expense Tracker
 
 A web-based Personal Expense Tracker built using Python, Flask, SQLite, HTML, CSS, and JavaScript.
@@ -36,51 +35,69 @@ This application helps users manage daily expenses, monitor spending habits, and
 
 ## Project Structure
 
-    Personal Expenses Tracker/
-    │
-    ├── app.py
-    ├── expenses.db
-    ├── requirements.txt
-    ├── .gitignore
-    │
-    ├── templates/
-    │   ├── index.html
-    │   └── edit.html
-    │
-    └── static/
-        └── style.css
+```text
+Personal-Expense-Tracker/
+│
+├── app.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+│
+├── templates/
+│   ├── index.html
+│   └── edit.html
+│
+└── static/
+    └── style.css
+```
 
 ## Installation and Setup
 
 ### 1. Clone the repository
 
-    git clone YOUR_GITHUB_REPOSITORY_URL
+```bash
+git clone https://github.com/Swethaa44/Personal-Expense-Tracker.git
+```
 
 ### 2. Open the project folder
 
-    cd "Personal Expenses Tracker"
+```bash
+cd Personal-Expense-Tracker
+```
 
 ### 3. Create a virtual environment
 
-    python -m venv venv
+```bash
+python -m venv venv
+```
 
 ### 4. Activate the virtual environment
 
-Windows PowerShell:
+For Windows PowerShell:
 
-    .\venv\Scripts\Activate.ps1
+```powershell
+.\venv\Scripts\Activate.ps1
+```
 
 ### 5. Install dependencies
 
-    pip install -r requirements.txt
+```bash
+pip install -r requirements.txt
+```
 
 ### 6. Run the application
 
-    python app.py
+```bash
+python app.py
+```
 
 ### 7. Open in browser
 
-    http://127.0.0.1:5000
+Visit:
+
+```text
+http://127.0.0.1:5000
+```
 
 ## Database
 
@@ -94,6 +111,8 @@ The database table contains:
 - Category
 - Date
 
+The database file is automatically created when the application runs.
+
 ## Future Improvements
 
 - User login and registration
@@ -102,6 +121,14 @@ The database table contains:
 - Advanced expense analytics
 - Cloud database integration
 
+## GitHub Repository
+
+[Personal Expense Tracker](https://github.com/Swethaa44/Personal-Expense-Tracker)
+
 ## Author
+
+**Swethaa D M**
+
+B.E. Electronics and Communication Engineering
 
 Developed as a Python Full Stack Development project.

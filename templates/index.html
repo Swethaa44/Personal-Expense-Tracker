@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Personal Expense Tracker</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Personal Expense Tracker</h1>
+        <p class="subtitle">Manage your daily expenses easily!</p>
+
+        <!-- Dashboard -->
+        <div class="dashboard">
+
+            <div class="card">
+                <h3>Total Expenses</h3>
+                <p class="amount">₹{{ "%.2f"|format(total_expenses) }}</p>
+            </div>
+
+            <div class="card">
+                <h3>This Month</h3>
+                <p class="amount">₹{{ "%.2f"|format(monthly_expenses) }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Transactions</h3>
+                <p class="amount">{{ total_transactions }}</p>
+            </div>
+
+        </div>
+
+        <!-- Add Expense -->
+        <div class="card">
+
+            <h2>Add New Expense</h2>
+
+            <form action="/add" method="POST">
+
+                <label>Expense Name</label>
+                <input type="text" name="name"
+                       placeholder="e.g. Food" required>
+
+                <label>Amount (₹)</label>
+                <input type="number" name="amount"
+                       placeholder="Enter amount"
+                       min="0.01" step="0.01" required>
+
+                <label>Category</label>
+                <select name="category" required>
+                    <option value="">Select Category</option>
+                    <option value="Food">Food</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Education">Education</option>
+                    <option value="Others">Others</option>
+                </select>
+
+                <label>Date</label>
+                <input type="date" name="date" required>
+
+                <button type="submit">Add Expense</button>
+
+            </form>
+
+        </div>
+
+        <!-- Category Pie Chart -->
+        <div class="card">
+
+            <h2>Expense Distribution by Category</h2>
+
+            <div style="max-width: 450px; margin: 20px auto;">
+                <canvas id="expenseChart"></canvas>
+            </div>
+
+        </div>
+
+        <!-- Monthly Bar Chart -->
+        <div class="card">
+
+            <h2>Monthly Expense Analysis</h2>
+
+            <div style="width: 100%; height: 350px;">
+                <canvas id="monthlyChart"></canvas>
+            </div>
+
+        </div>
+
+        <!-- Monthly Expense Report -->
+        <div class="card">
+
+            <h2>Monthly Expense Report</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Month</th>
+                        <th>Total Expenses</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in monthly_report %}
+
+                    <tr>
+                        <td>{{ item.month }}</td>
+                        <td>₹{{ "%.2f"|format(item.total) }}</td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="2">No monthly records available.</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Category Summary -->
+        <div class="card">
+
+            <h2>Category-wise Expense Summary</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Total Amount</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in category_totals %}
+
+                    <tr>
+                        <td>{{ item.category }}</td>
+                        <td>₹{{ "%.2f"|format(item.total) }}</td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="2">No expenses available.</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Expense History -->
+        <div class="card">
+
+            <h2>Expense History</h2>
+
+            <!-- CSV Download Button -->
+            <a href="/export">
+                <button type="button">Download Expense Report (CSV)</button>
+            </a>
+
+            <!-- Search and Filter -->
+            <form action="/" method="GET">
+
+                <label>Search Expense</label>
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search by expense name"
+                    value="{{ search }}"
+                >
+
+                <label>Filter by Category</label>
+
+                <select name="category">
+
+                    <option value="">All Categories</option>
+
+                    <option value="Food"
+                        {% if selected_category == "Food" %}selected{% endif %}>
+                        Food
+                    </option>
+
+                    <option value="Travel"
+                        {% if selected_category == "Travel" %}selected{% endif %}>
+                        Travel
+                    </option>
+
+                    <option value="Shopping"
+                        {% if selected_category == "Shopping" %}selected{% endif %}>
+                        Shopping
+                    </option>
+
+                    <option value="Education"
+                        {% if selected_category == "Education" %}selected{% endif %}>
+                        Education
+                    </option>
+
+                    <option value="Others"
+                        {% if selected_category == "Others" %}selected{% endif %}>
+                        Others
+                    </option>
+
+                </select>
+
+                <button type="submit">Search</button>
+
+                <a href="/">Clear Filters</a>
+
+            </form>
+
+            <!-- Expense Table -->
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Amount</th>
+                        <th>Category</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for expense in expenses %}
+
+                    <tr>
+
+                        <td>{{ expense.name }}</td>
+                        <td>₹{{ "%.2f"|format(expense.amount) }}</td>
+                        <td>{{ expense.category }}</td>
+                        <td>{{ expense.date }}</td>
+
+                        <td>
+
+                            <a href="/edit/{{ expense.id }}">
+                                <button type="button">Edit</button>
+                            </a>
+
+                            <form action="/delete/{{ expense.id }}"
+                                  method="POST"
+                                  onsubmit="return confirm('Are you sure you want to delete this expense?')">
+
+                                <button type="submit">Delete</button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="5">No expenses found.</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Chart.js -->
+    <script>
+
+        // Category Pie Chart
+        const categoryLabels = [
+            {% for item in category_totals %}
+                {{ item.category | tojson }}{% if not loop.last %},{% endif %}
+            {% endfor %}
+        ];
+
+        const categoryAmounts = [
+            {% for item in category_totals %}
+                {{ item.total }}{% if not loop.last %},{% endif %}
+            {% endfor %}
+        ];
+
+        if (categoryLabels.length > 0) {
+
+            new Chart(document.getElementById("expenseChart"), {
+
+                type: "pie",
+
+                data: {
+                    labels: categoryLabels,
+                    datasets: [{
+                        label: "Expenses",
+                        data: categoryAmounts
+                    }]
+                },
+
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: "bottom"
+                        }
+                    }
+                }
+
+            });
+
+        }
+
+        // Monthly Bar Chart
+        const monthlyLabels = [
+            {% for item in monthly_report %}
+                {{ item.month | tojson }}{% if not loop.last %},{% endif %}
+            {% endfor %}
+        ].reverse();
+
+        const monthlyAmounts = [
+            {% for item in monthly_report %}
+                {{ item.total }}{% if not loop.last %},{% endif %}
+            {% endfor %}
+        ].reverse();
+
+        if (monthlyLabels.length > 0) {
+
+            new Chart(document.getElementById("monthlyChart"), {
+
+                type: "bar",
+
+                data: {
+                    labels: monthlyLabels,
+                    datasets: [{
+                        label: "Monthly Expenses (₹)",
+                        data: monthlyAmounts
+                    }]
+                },
+
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>

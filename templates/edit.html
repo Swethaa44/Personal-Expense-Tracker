@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Expense</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h1>Edit Expense</h1>
+            <p class="subtitle">Update your expense details</p>
+
+            <form action="/edit/{{ expense.id }}" method="POST">
+
+                <label>Expense Name</label>
+                <input
+                    type="text"
+                    name="name"
+                    value="{{ expense.name }}"
+                    required
+                >
+
+                <label>Amount (₹)</label>
+                <input
+                    type="number"
+                    name="amount"
+                    value="{{ expense.amount }}"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+
+                <label>Category</label>
+                <select name="category" required>
+
+                    <option value="Food"
+                        {% if expense.category == "Food" %}selected{% endif %}>
+                        Food
+                    </option>
+
+                    <option value="Travel"
+                        {% if expense.category == "Travel" %}selected{% endif %}>
+                        Travel
+                    </option>
+
+                    <option value="Shopping"
+                        {% if expense.category == "Shopping" %}selected{% endif %}>
+                        Shopping
+                    </option>
+
+                    <option value="Education"
+                        {% if expense.category == "Education" %}selected{% endif %}>
+                        Education
+                    </option>
+
+                    <option value="Others"
+                        {% if expense.category == "Others" %}selected{% endif %}>
+                        Others
+                    </option>
+
+                </select>
+
+                <label>Date</label>
+                <input
+                    type="date"
+                    name="date"
+                    value="{{ expense.date }}"
+                    required
+                >
+
+                <button type="submit">Update Expense</button>
+
+            </form>
+
+            <p style="margin-top: 20px;">
+                <a href="/">Back to Dashboard</a>
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

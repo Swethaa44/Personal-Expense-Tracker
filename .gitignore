@@ -1,0 +1,28 @@
+# Python virtual environment
+venv/
+.venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Database
+expenses.db
+*.db
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Flask instance folder
+instance/
+
+# Duplicate project folder
+.dist/
+
+# IDE settings
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db

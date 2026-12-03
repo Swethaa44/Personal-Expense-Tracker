@@ -132,3 +132,16 @@ The database file is automatically created when the application runs.
 B.E. Electronics and Communication Engineering
 
 Developed as a Python Full Stack Development project.
+## Application Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Expense Analytics
+![Expense Analytics](screenshots/expense-analytics.png)
+
+### Expense Report
+![Expense Report](screenshots/expense-report.png)
+
+### Expense History
+![Expense History](screenshots/expense-history.png)
